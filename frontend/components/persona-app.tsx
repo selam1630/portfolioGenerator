@@ -21,12 +21,6 @@ const loadingSteps = [
   "Generating narrative portfolio...",
 ];
 
-const demoMetrics = [
-  { label: "Profiles Generated", value: "12k+" },
-  { label: "Avg. Story Quality Lift", value: "3.2x" },
-  { label: "Recruiter Readiness", value: "94%" },
-];
-
 export function PersonaApp() {
   const [githubUrl, setGithubUrl] = useState("");
   const [notionUrl, setNotionUrl] = useState("");
@@ -128,27 +122,12 @@ export function PersonaApp() {
             <span className="brand-dot" />
             PersonaAI
           </div>
-          <div className="topbar-links">
-            <button onClick={() => dashboardRef.current?.scrollIntoView({ behavior: "smooth" })}>
-              Product
-            </button>
-            <button>Recruiter Mode</button>
-            <button className="ghost-button">View Demo</button>
-          </div>
         </nav>
 
         <div className="hero-content">
           <div className="hero-copy">
             <span className="eyebrow">AI Personal Brand Engine</span>
-            <h1>
-              Turn Your GitHub, Resume &amp; Notion into a World-Class Personal
-              Brand Website in Seconds
-            </h1>
-            <p>
-              We unify your digital identity into a recruiter-ready portfolio
-              using AI, transforming scattered proof of work into a polished,
-              narrative-driven brand.
-            </p>
+            <h1>Turn your GitHub, resume, and Notion into a personal brand site.</h1>
             <div className="hero-actions">
               <button
                 className="primary-button"
@@ -156,67 +135,32 @@ export function PersonaApp() {
               >
                 Build My Profile
               </button>
-              <button className="secondary-button">View Demo</button>
-            </div>
-            <div className="metrics-grid">
-              {demoMetrics.map((metric) => (
-                <div key={metric.label} className="metric-card">
-                  <strong>{metric.value}</strong>
-                  <span>{metric.label}</span>
-                </div>
-              ))}
             </div>
           </div>
 
           <div className="hero-panel glass-card">
-            <div className="mini-window">
-              <span />
-              <span />
-              <span />
-            </div>
-            <div className="hero-preview-title">Identity Graph Live Preview</div>
-            <div className="identity-grid">
-              <div className="identity-node active">GitHub</div>
-              <div className="identity-node">Resume</div>
-              <div className="identity-node">Notion</div>
-              <div className="identity-node accent">Story</div>
-              <div className="identity-node accent">Projects</div>
-              <div className="identity-node">Recruiter Fit</div>
-            </div>
-            <div className="hero-preview-card">
-              <span>AI Signal</span>
-              <strong>Silicon Valley-grade personal narrative</strong>
-              <p>From fragmented identity to a premium recruiter-facing brand in one flow.</p>
+            <div className="source-stack">
+              <div className="source-line">
+                <span className="source-badge">01</span>
+                <div>
+                  <strong>GitHub</strong>
+                </div>
+              </div>
+              <div className="source-line">
+                <span className="source-badge">02</span>
+                <div>
+                  <strong>Resume</strong>
+                </div>
+              </div>
+              <div className="source-line">
+                <span className="source-badge">03</span>
+                <div>
+                  <strong>Notion</strong>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </section>
-
-      <section className="story-grid">
-        <article className="story-card">
-          <span className="section-kicker">Problem</span>
-          <h2>Your digital identity is fragmented</h2>
-          <p>
-            GitHub shows code. Resumes show experience. Notion shows thinking.
-            Recruiters rarely see the full picture, so strong candidates stay invisible.
-          </p>
-        </article>
-        <article className="story-card">
-          <span className="section-kicker">Insight</span>
-          <h2>Great talent is invisible without narrative</h2>
-          <p>
-            Raw skill signals are not enough. PersonaAI adds context, ordering,
-            and storytelling so the right strengths are obvious in seconds.
-          </p>
-        </article>
-        <article className="story-card">
-          <span className="section-kicker">Solution</span>
-          <h2>One AI identity engine</h2>
-          <p>
-            PersonaAI fuses GitHub, resume PDFs, and Notion into a recruiter-optimized
-            portfolio system with role-specific storytelling and portfolio intelligence.
-          </p>
-        </article>
       </section>
 
       <section className="workspace-section" ref={dashboardRef}>
@@ -224,20 +168,32 @@ export function PersonaApp() {
           <div className="dashboard-card glass-card">
             <div className="panel-header">
               <div>
-                <span className="section-kicker">Input Dashboard</span>
-                <h2>Generate Personal Brand</h2>
+                <span className="section-kicker">Input</span>
+                <h2>Generate Profile</h2>
               </div>
-              <div className="status-pill">Premium AI Workflow</div>
             </div>
 
-            <label className="field-group">
-              <span>GitHub URL</span>
-              <input
-                value={githubUrl}
-                onChange={(event) => setGithubUrl(event.target.value)}
-                placeholder="https://github.com/your-profile"
-              />
-            </label>
+            <div className="field-row">
+              <label className="field-group">
+                <span>GitHub Link</span>
+                <input
+                  value={githubUrl}
+                  onChange={(event) => setGithubUrl(event.target.value)}
+                  placeholder="https://github.com/your-profile"
+                />
+              </label>
+
+              <label className="field-group">
+                <span>Role</span>
+                <select value={role} onChange={(event) => setRole(event.target.value as Role)}>
+                  {roles.map((roleOption) => (
+                    <option key={roleOption} value={roleOption}>
+                      {roleOption}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
 
             <div className="field-row">
               <label className="field-group">
@@ -248,8 +204,7 @@ export function PersonaApp() {
                     accept="application/pdf"
                     onChange={(event) => setResumeFile(event.target.files?.[0] || null)}
                   />
-                  <strong>{resumeFile ? resumeFile.name : "Drag & drop PDF"}</strong>
-                  <small>Upload a resume PDF for stronger storytelling and timeline extraction.</small>
+                  <strong>{resumeFile ? resumeFile.name : "Upload resume PDF"}</strong>
                 </label>
               </label>
 
@@ -265,23 +220,12 @@ export function PersonaApp() {
 
             <div className="field-row">
               <label className="field-group">
-                <span>Notion URL</span>
+                <span>Notion page link</span>
                 <input
                   value={notionUrl}
                   onChange={(event) => setNotionUrl(event.target.value)}
                   placeholder="https://www.notion.so/..."
                 />
-              </label>
-
-              <label className="field-group">
-                <span>Select your role</span>
-                <select value={role} onChange={(event) => setRole(event.target.value as Role)}>
-                  {roles.map((roleOption) => (
-                    <option key={roleOption} value={roleOption}>
-                      {roleOption}
-                    </option>
-                  ))}
-                </select>
               </label>
             </div>
 
@@ -309,12 +253,12 @@ export function PersonaApp() {
             </div>
           </div>
 
-          <div className="preview-column">
-            <div className="preview-header">
-              <div>
-                <span className="section-kicker">Generated Portfolio</span>
-                <h2>Recruiter-Ready Identity Preview</h2>
-              </div>
+            <div className="preview-column">
+              <div className="preview-header">
+                <div>
+                  <span className="section-kicker">Preview</span>
+                  <h2>Portfolio Preview</h2>
+                </div>
               {persona ? (
                 <div className="source-status">
                   {Object.entries(persona.source_status).map(([source, status]) => (
@@ -329,9 +273,9 @@ export function PersonaApp() {
             {persona ? (
               <div className="preview-shell">
                 <aside className="control-panel glass-card">
-                  <span className="section-kicker">AI Control Panel</span>
+                  <span className="section-kicker">Controls</span>
                   <button className="secondary-button small" onClick={handleRegenerateStory}>
-                    Regenerate Story
+                    Regenerate
                   </button>
                   <div className="mode-switcher">
                     {(["developer", "recruiter", "minimal"] as Mode[]).map((mode) => (
@@ -344,7 +288,7 @@ export function PersonaApp() {
                       </button>
                     ))}
                   </div>
-                  <div className="score-stack">
+                  <div className="score-stack compact">
                     <div className="score-row">
                       <span>Clarity</span>
                       <strong>{persona.scores.clarity}</strong>
@@ -358,25 +302,22 @@ export function PersonaApp() {
                       <strong>{persona.scores.completeness}</strong>
                     </div>
                   </div>
-                  <div className="mode-view-card">
-                    <strong>{currentView?.title}</strong>
-                    <p>{currentView?.summary}</p>
-                  </div>
-                  <button className="primary-button full-width">Optimize for Recruiters</button>
                 </aside>
 
                 <section className="portfolio-preview glass-card">
                   <div className="portfolio-hero">
-                    <div className="avatar-shell">
-                      <img
-                        src={`https://api.dicebear.com/9.x/glass/svg?seed=${persona.profile.avatar_seed}`}
-                        alt={persona.profile.name}
-                      />
-                    </div>
-                    <div>
-                      <span className="location-badge">{persona.profile.location}</span>
-                      <h3>{persona.profile.name}</h3>
-                      <p className="headline-text">{persona.profile.headline}</p>
+                    <div className="portfolio-identity">
+                      <div className="avatar-shell">
+                        <img
+                          src={`https://api.dicebear.com/9.x/glass/svg?seed=${persona.profile.avatar_seed}`}
+                          alt={persona.profile.name}
+                        />
+                      </div>
+                      <div>
+                        <span className="location-badge">{persona.profile.location}</span>
+                        <h3>{persona.profile.name}</h3>
+                        <p className="headline-text">{persona.profile.headline}</p>
+                      </div>
                     </div>
                     <button className="primary-button">Hire Me</button>
                   </div>
@@ -384,12 +325,11 @@ export function PersonaApp() {
                   {currentView?.visible_sections.includes("story") ? (
                     <section className="content-section">
                       <div className="section-title-row">
-                        <span className="section-kicker">AI Story</span>
-                        <strong>Explain Me</strong>
+                        <span className="section-kicker">About</span>
                       </div>
                       <p>{persona.story}</p>
                       <div className="pitch-card">
-                        <span>30-second recruiter pitch</span>
+                        <span>Pitch</span>
                         <p>{persona.pitch}</p>
                       </div>
                     </section>
@@ -398,8 +338,7 @@ export function PersonaApp() {
                   {currentView?.visible_sections.includes("github") ? (
                     <section className="content-section">
                       <div className="section-title-row">
-                        <span className="section-kicker">GitHub Insights</span>
-                        <strong>Impact Summary</strong>
+                        <span className="section-kicker">GitHub</span>
                       </div>
                       <p>{persona.github_insights.impact_summary}</p>
                       <div className="tag-row">
@@ -417,7 +356,6 @@ export function PersonaApp() {
                           </div>
                         ))}
                       </div>
-                      <p className="hidden-gem">{persona.github_insights.hidden_gem}</p>
                     </section>
                   ) : null}
 
@@ -425,7 +363,6 @@ export function PersonaApp() {
                     <section className="content-section">
                       <div className="section-title-row">
                         <span className="section-kicker">Projects</span>
-                        <strong>Best work ranked first</strong>
                       </div>
                       <div className="projects-grid">
                         {persona.projects.map((project) => (
@@ -452,7 +389,6 @@ export function PersonaApp() {
                     <section className="content-section">
                       <div className="section-title-row">
                         <span className="section-kicker">Skills</span>
-                        <strong>Grouped by signal</strong>
                       </div>
                       <div className="skills-grid">
                         {persona.skills.map((group) => (
@@ -474,8 +410,7 @@ export function PersonaApp() {
                   {currentView?.visible_sections.includes("resume") ? (
                     <section className="content-section">
                       <div className="section-title-row">
-                        <span className="section-kicker">Resume Enhancement</span>
-                        <strong>Before vs After</strong>
+                        <span className="section-kicker">Resume</span>
                       </div>
                       <div className="resume-compare">
                         <div className="resume-column">
@@ -498,7 +433,6 @@ export function PersonaApp() {
                     <section className="content-section">
                       <div className="section-title-row">
                         <span className="section-kicker">Timeline</span>
-                        <strong>Career signal map</strong>
                       </div>
                       <div className="timeline">
                         {persona.timeline.map((item) => (
@@ -517,13 +451,8 @@ export function PersonaApp() {
               </div>
             ) : (
               <div className="empty-preview glass-card">
-                <span className="section-kicker">Preview State</span>
-                <h3>PersonaAI will generate a polished personal brand system here</h3>
-                <p>
-                  Your portfolio preview will include a recruiter-friendly hero,
-                  AI story, ranked projects, GitHub intelligence, skills, resume
-                  enhancement, timeline, and portfolio scoring.
-                </p>
+                <span className="section-kicker">Preview</span>
+                <h3>Your generated portfolio will appear here.</h3>
               </div>
             )}
           </div>
@@ -532,4 +461,3 @@ export function PersonaApp() {
     </main>
   );
 }
-

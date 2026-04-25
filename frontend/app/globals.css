@@ -13,6 +13,8 @@
   --success: #46d5a2;
   --danger: #ff8099;
   --shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  --font-body: "Manrope", "Inter", "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Inter Tight", "Segoe UI", sans-serif;
 }
 
 * {
@@ -73,7 +75,7 @@ button {
 }
 
 .hero-section,
-.story-grid,
+.focus-strip,
 .workspace-section {
   position: relative;
   z-index: 1;
@@ -121,9 +123,9 @@ button {
 
 .hero-content {
   display: grid;
-  gap: 1.5rem;
-  align-items: center;
-  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2rem;
+  align-items: stretch;
+  grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
 }
 
 .hero-copy h1,
@@ -137,9 +139,9 @@ button {
 }
 
 .hero-copy h1 {
-  max-width: 12ch;
-  font-size: clamp(3.25rem, 5vw, 5.8rem);
-  line-height: 0.95;
+  max-width: 13ch;
+  font-size: clamp(3rem, 4.8vw, 5.1rem);
+  line-height: 1;
 }
 
 .hero-copy p,
@@ -168,13 +170,14 @@ button {
 .section-title-row,
 .score-row,
 .portfolio-hero,
-.preview-header {
+.preview-header,
+.portfolio-identity {
   display: flex;
   gap: 1rem;
 }
 
 .hero-actions {
-  margin: 2rem 0;
+  margin: 1.75rem 0;
 }
 
 .primary-button,
@@ -198,7 +201,7 @@ button {
 .ghost-button,
 .mode-button {
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.025);
   color: var(--text);
   padding: 0.95rem 1.2rem;
 }
@@ -215,8 +218,6 @@ button {
 }
 
 .metrics-grid,
-.story-grid,
-.identity-grid,
 .dna-grid,
 .projects-grid,
 .skills-grid {
@@ -226,10 +227,10 @@ button {
 
 .metrics-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 860px;
 }
 
 .metric-card,
-.story-card,
 .hero-preview-card,
 .dna-card,
 .project-card,
@@ -244,19 +245,20 @@ button {
 }
 
 .metric-card {
-  border-radius: 1.5rem;
-  padding: 1.1rem 1.15rem;
+  border-radius: 1.25rem;
+  padding: 1rem 1.05rem;
+  background: rgba(255, 255, 255, 0.025);
 }
 
 .metric-card strong {
   display: block;
   margin-bottom: 0.35rem;
-  font-size: 1.4rem;
+  font-size: 1rem;
 }
 
 .metric-card span {
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: 0.88rem;
 }
 
 .glass-card {
@@ -271,54 +273,27 @@ button {
 .control-panel,
 .portfolio-preview,
 .empty-preview {
-  border-radius: 2rem;
+  border-radius: 1.75rem;
 }
 
 .hero-panel {
-  padding: 1.5rem;
-}
-
-.mini-window {
-  display: flex;
-  gap: 0.45rem;
-  margin-bottom: 1.1rem;
-}
-
-.mini-window span {
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.28);
+  padding: 1.6rem;
+  background: linear-gradient(180deg, rgba(18, 28, 61, 0.88), rgba(8, 12, 28, 0.92));
 }
 
 .hero-preview-title {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   color: #dbe3ff;
-  margin-bottom: 1rem;
-}
-
-.identity-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.identity-node {
-  padding: 1rem;
-  border-radius: 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--muted);
-}
-
-.identity-node.active,
-.identity-node.accent {
-  color: var(--text);
-  background: linear-gradient(135deg, rgba(124, 140, 255, 0.18), rgba(78, 225, 255, 0.1));
+  margin-bottom: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
 }
 
 .hero-preview-card {
-  margin-top: 1rem;
-  padding: 1rem 1.1rem;
-  border-radius: 1.5rem;
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.15rem;
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.025);
 }
 
 .hero-preview-card span,
@@ -327,16 +302,61 @@ button {
   font-size: 0.82rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
+  line-height: 1.5;
 }
 
-.story-grid {
-  padding: 0 0 3rem;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.source-stack {
+  display: grid;
+  gap: 1rem;
 }
 
-.story-card {
-  border-radius: 1.7rem;
-  padding: 1.6rem;
+.source-line {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.source-line p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.source-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(124, 140, 255, 0.25);
+  background: linear-gradient(135deg, rgba(124, 140, 255, 0.18), rgba(78, 225, 255, 0.08));
+  color: #dce5ff;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.focus-strip {
+  padding: 0 0 2.5rem;
+}
+
+.focus-card {
+  max-width: 760px;
+  padding: 0;
+}
+
+.focus-card h2 {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: -0.03em;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.focus-card p {
+  max-width: 62ch;
+  color: var(--muted);
+  line-height: 1.8;
 }
 
 .workspace-section {
@@ -345,8 +365,8 @@ button {
 
 .workspace-layout {
   display: grid;
-  gap: 1.5rem;
-  grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+  gap: 1.75rem;
+  grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
   align-items: start;
 }
 
@@ -382,7 +402,7 @@ button {
   flex-direction: column;
   gap: 0.7rem;
   width: 100%;
-  margin-bottom: 1rem;
+  margin-bottom: 1.1rem;
 }
 
 .field-group span {
@@ -394,12 +414,18 @@ button {
 .field-group select {
   width: 100%;
   border: 1px solid rgba(152, 173, 255, 0.12);
-  border-radius: 1.25rem;
+  border-radius: 1rem;
   background: rgba(6, 11, 27, 0.6);
   color: var(--text);
   padding: 1rem 1rem;
   outline: none;
   transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.field-note {
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
 }
 
 .field-group input:focus,
@@ -416,7 +442,7 @@ button {
   justify-content: center;
   gap: 0.45rem;
   border: 1px dashed rgba(152, 173, 255, 0.28);
-  border-radius: 1.4rem;
+  border-radius: 1rem;
   background: rgba(6, 11, 27, 0.58);
   padding: 1.1rem;
   color: var(--text);
@@ -444,8 +470,9 @@ button {
 
 .processing-card {
   margin-top: 1.2rem;
-  border-radius: 1.5rem;
+  border-radius: 1.2rem;
   padding: 1rem;
+  background: rgba(255, 255, 255, 0.025);
 }
 
 .progress-bar {
@@ -490,7 +517,7 @@ button {
 .preview-column {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 
 .source-status {
@@ -514,8 +541,8 @@ button {
 
 .preview-shell {
   display: grid;
-  gap: 1rem;
-  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 1.25rem;
+  grid-template-columns: 250px minmax(0, 1fr);
 }
 
 .control-panel {
@@ -549,6 +576,10 @@ button {
   margin: 1rem 0;
 }
 
+.score-stack.compact {
+  margin-bottom: 0.8rem;
+}
+
 .score-row {
   align-items: center;
   justify-content: space-between;
@@ -577,6 +608,10 @@ button {
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
+.portfolio-identity {
+  align-items: center;
+}
+
 .avatar-shell {
   width: 84px;
   height: 84px;
@@ -592,8 +627,8 @@ button {
 }
 
 .portfolio-hero h3 {
-  margin: 0.8rem 0 0.5rem;
-  font-size: 2rem;
+  margin: 0.7rem 0 0.45rem;
+  font-size: 1.8rem;
 }
 
 .headline-text {
@@ -601,7 +636,7 @@ button {
 }
 
 .content-section {
-  padding: 1.5rem 0;
+  padding: 1.35rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
@@ -618,7 +653,7 @@ button {
 
 .pitch-card {
   margin-top: 1rem;
-  border-radius: 1.3rem;
+  border-radius: 1rem;
   padding: 1rem;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.07);
@@ -643,8 +678,9 @@ button {
 .dna-card,
 .project-card,
 .skill-card {
-  border-radius: 1.25rem;
+  border-radius: 1rem;
   padding: 1rem;
+  background: rgba(255, 255, 255, 0.025);
 }
 
 .projects-grid {
@@ -683,7 +719,7 @@ button {
 }
 
 .resume-column {
-  border-radius: 1.25rem;
+  border-radius: 1rem;
   padding: 1rem;
 }
 
@@ -705,11 +741,6 @@ button {
   text-transform: uppercase;
 }
 
-.hidden-gem {
-  margin-top: 1rem;
-  color: #d9e1ff;
-}
-
 .empty-preview {
   min-height: 420px;
   display: flex;
@@ -721,7 +752,6 @@ button {
   .hero-content,
   .workspace-layout,
   .preview-shell,
-  .story-grid,
   .projects-grid,
   .skills-grid,
   .resume-compare {
@@ -743,6 +773,7 @@ button {
   .hero-actions,
   .field-row,
   .portfolio-hero,
+  .portfolio-identity,
   .preview-header,
   .section-title-row {
     flex-direction: column;
@@ -757,7 +788,7 @@ button {
   }
 
   .hero-section,
-  .story-grid,
+  .focus-strip,
   .workspace-section {
     width: min(100% - 1rem, 1240px);
   }
